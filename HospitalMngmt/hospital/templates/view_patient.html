@@ -1,0 +1,59 @@
+{% extends "navigationbar.html" %}
+{%load static%}
+{% block body %}
+
+<div class="container" style="margin-top: 50px;">
+    <h2 class="text-center">Hastaları Görüntüle</h2>
+    <br><br>
+    <table class="table table-hover" id="example">
+        <thead>
+            <tr>
+                <th>Hasta ID</th>
+                <th>TC Kimlik No</th>
+                <th>Hasta Adı</th>
+                <th>Hasta Soyadı</th>
+                <th>Doğum Tarihi</th>
+                <th>Cinsiyet</th>
+                <th>Telefon</th>
+                <th>Email</th>
+                <th>Adres</th>
+                <th>Düzenle</th>
+                <th>Sil</th>
+
+            </tr>
+        </thead>
+        <tbody>
+            {% for patient in patient %}
+            <tr>
+                <td>{{ patient.id }}</td>
+                <td>{{ patient.tc }}</td>
+                <td>{{ patient.firstName }}</td>
+                <td>{{ patient.lastName }}</td>
+                <td>{{ patient.birthDate }}</td>
+                <td>{{ patient.gender }}</td>
+                <td>{{ patient.phone }}</td>
+                <td>{{ patient.email }}</td>
+                <td>{{ patient.address }}</td>
+                <td><a href="{% url 'edit_patient' patient.id %}" class="btn btn-warning btn-sm">Düzenle</a></td>
+                <td><a href="{% url 'delete_patient' patient.id %}" onclick="return confirm('Bu hastayı silmek istediğinize emin misiniz?');" class="btn btn-danger">Sil</a></td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+        
+</div>
+
+<!-- DataTable init tam burada -->
+
+    <script>
+    new DataTable('#example', {
+        layout: {
+            topStart: {
+                buttons: ['copyHtml5', 'excelHtml5', 'csvHtml5', 'pdfHtml5']
+            }
+        }
+    });
+    </script>
+
+{% endblock%}

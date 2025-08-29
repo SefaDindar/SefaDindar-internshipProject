@@ -1,0 +1,178 @@
+.nav-link{
+    color: white !important;
+    
+}
+
+.nav-link:hover{
+    color: yellow !important;
+    background-color: lightblue;
+    border-radius: 10px;
+}
+
+/* hr .rounded {
+    border: none;                
+    height: 5px;                 
+    background-color: lightblue; 
+    border-radius: 5px;         
+} */
+
+.navbar-brand{
+    color: white !important;
+}
+
+.navbar-brand:hover{
+    color: yellow !important;
+    font-weight:bold;
+}
+
+div.mydivstyle:hover{
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.3);
+    transform: translateY(-20px) scale(1.05);
+}
+
+.mycard {
+    border-radius: 15px;           /* kart köşeleri yuvarlatılsın */
+    transition: transform 0.2s;    /* hover animasyonu */
+}
+.mycard:hover {
+    transform:  scale(1.05);        /* üzerine gelince hafif büyüsün */
+}
+
+.rounded {
+    border: none;
+    height: 6px;
+    background: linear-gradient(to right, lightblue, deepskyblue, lightblue);
+    border-radius: 5px;
+    margin-top: 15px;
+} 
+
+/* Başlık */
+.page-title {
+    color: #0072ff;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+/* Kart görünümü */
+.report-card {
+    border-radius: 12px;
+    background-color: #ffffff;
+}
+
+/* Tablo */
+.report-table {
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.report-table-head {
+    background: linear-gradient(to right, #0072ff, #00c6ff);
+    color: white;
+    text-transform: uppercase;
+    font-size: 14px;
+}
+
+/* Download Butonu */
+.download-btn {
+    background: linear-gradient(to right, #00c6ff, #0072ff);
+    border: none;
+    color: #fff;
+    font-weight: bold;
+    border-radius: 20px;
+    padding: 4px 12px;
+    transition: 0.3s ease;
+    text-decoration: none;
+}
+.download-btn:hover {
+    opacity: 0.85;
+    transform: scale(1.05);
+    color: #fff;
+}
+
+
+/* Kart Tasarımı */
+.upload-card {
+    border-radius: 12px;
+    background-color: #fff;
+}
+
+/* Başlık */
+.upload-title {
+    color: #0072ff;
+    font-weight: bold;
+}
+
+/* Form Alanları */
+.upload-form .form-label {
+    font-weight: bold;
+    color: #333;
+}
+
+.upload-form .form-control,
+.upload-form .form-select {
+    border-radius: 8px;
+    box-shadow: none;
+    border: 1px solid #ccc;
+    transition: 0.3s ease;
+}
+
+.upload-form .form-control:focus,
+.upload-form .form-select:focus {
+    border-color: #0072ff;
+    box-shadow: 0 0 6px rgba(0, 114, 255, 0.3);
+}
+
+/* Upload Butonu */
+.upload-btn {
+    background: linear-gradient(to right, #00c6ff, #0072ff);
+    border: none;
+    color: white;
+    padding: 10px 30px;
+    border-radius: 25px;
+    font-weight: bold;
+    transition: 0.3s ease;
+}
+
+.upload-btn:hover {
+    opacity: 0.85;
+    transform: scale(1.05);
+    color: #fff;
+}
+
+.service-card {
+    border-radius: 12px;
+    transition: 0.3s ease;
+}
+.service-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+}
+
+.card {
+    border-radius: 12px;
+    transition: 0.3s ease;
+}
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+}
+
+a:focus,
+a:active,
+button:focus,
+button:active {
+    outline: none !important;
+    box-shadow: none !important;
+}
+
+.service-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border-radius: 15px;
+}
+
+.service-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+}
+

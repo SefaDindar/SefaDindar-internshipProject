@@ -1,0 +1,143 @@
+{% extends "navigationbar.html" %}
+{% load static %}
+{% block body %}
+<div class="container py-5">
+    <h2 class="text-center mb-4">Our Services</h2>
+
+    <div class="row g-4 mb-4">
+        <!-- Online Appointment -->
+        <div class="col-md-4">
+            <div class="card h-100 shadow-sm border-0 service-card">
+                <div class="card-body text-center">
+                    <i class="fas fa-calendar-check fa-3x text-primary mb-3"></i>                    
+                    <h5 class="card-title">Çevrimiçi Randevu</h5>
+                    <p class="card-text">Randevularınızı 7/24 çevrimiçi sistemimizle kolayca alın.</p>
+                </div>
+            </div>
+        </div>
+        
+
+        <!-- Doctor Directory -->
+        <div class="col-md-4">
+                <div class="card h-100 shadow-sm border-0 service-card">
+                    <div class="card-body text-center">
+                        <i class="fas fa-user-md fa-3x mb-3"></i>
+                        <h5 class="card-title">Doktor Rehberi</h5>
+                        <p class="card-text">Tüm branşlardaki uzman doktorlarımızın detaylarını bulun ve görüntüleyin.</p>
+                        <a href="{% url 'doctor_directory' %}" class="btn btn-outline-success">Doktorları Görüntüle</a>
+                    </div>
+            </div>
+        </div>
+        
+
+        <!-- Lab Reports -->
+        <div class="col-md-4">
+            <div class="card h-100 shadow-sm border-0 service-card">
+                <div class="card-body text-center">
+                    <i class="fas fa-vials fa-3x text-danger mb-3"></i>
+                    <h5 class="card-title">Laboratuvar Raporları</h5>
+                    <p class="card-text">Hastalar, tıbbi raporları, laboratuvar sonuçlarını ve reçeteleri yükleyip indirebilir.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+       
+    <div class="row g-4 mb-4">
+    <!-- Inpatient Care -->
+        <div class="col-md-4">
+            <div class="card h-100 shadow-sm border-0 service-card">
+                <div class="card-body text-center">
+                    <i class="fas fa-procedures fa-3x text-warning mb-3"></i>
+                    <h5 class="card-title">Hastane İçi Bakım</h5>
+                    <p class="card-text">Yatış yapan hastalar için kapsamlı hastane hizmetleri.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Digital Access -->
+        <div class="col-md-4">
+            <div class="card h-100 shadow-sm border-0 service-card">
+                <div class="card-body text-center">
+                    <i class="fas fa-laptop-medical fa-3x text-info mb-3"></i>
+                    <h5 class="card-title">Dijital Erişim</h5>
+                    <p class="card-text">Yönetici, doktor ve hastalar için güvenli ve mobil uyumlu erişim.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Data Security -->
+        <div class="col-md-4">
+            <div class="card h-100 shadow-sm border-0 service-card">
+                <div class="card-body text-center">
+                    <i class="fas fa-shield-alt fa-3x text-secondary mb-3"></i>
+                    <h5 class="card-title">Veri Güvenliği</h5>
+                    <p class="card-text">Hasta gizliliğini ve veri korumasını modern standartlarla sağlıyoruz.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+{% comment %} <div class="container mt-5">
+    <h2 class="text-center mb-4">Our Services</h2>
+    <div class="row text-center">
+
+        <div class="col-md-4">
+            <div class="card shadow p-4 service-card">
+                <i class="fas fa-calendar-check fa-3x text-primary mb-3"></i>
+                <h4>Online Appointment</h4>
+                <p>Book your appointments easily with our online system, available 24/7.</p>
+            </div>
+        </div>
+
+        
+        <div class="col-md-4">
+            <div class="card shadow p-3 mb-5 bg-white rounded text-center">
+                <div class="card-body">
+                    <i class="fas fa-user-md fa-3x mb-3"></i>
+                    <h5 class="card-title">Doctor Directory</h5>
+                    <p class="card-text">Find and view details of our specialist doctors across all departments.</p>
+                    <a href="{% url 'doctor_directory' %}" class="btn btn-primary">View Doctors</a>  <!-- ✅ -->
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-4">
+            <div class="card shadow p-4 service-card">
+                <i class="fas fa-vials fa-3x text-danger mb-3"></i>
+                <h4>Lab Reports</h4>
+                <p>Patients can upload and download medical reports, lab results, and prescriptions.</p>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="row text-center mt-4">
+        <div class="col-md-4">
+            <div class="card shadow p-4 service-card">
+                <i class="fas fa-procedures fa-3x text-warning mb-3"></i>
+                <h4>Inpatient Care</h4>
+                <p>Comprehensive hospital services for admitted patients.</p>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card shadow p-4 service-card">
+                <i class="fas fa-laptop-medical fa-3x text-info mb-3"></i>
+                <h4>Digital Access</h4>
+                <p>Secure and mobile-friendly access for admins, doctors, and patients.</p>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card shadow p-4 service-card">
+                <i class="fas fa-shield-alt fa-3x text-secondary mb-3"></i>
+                <h4>Data Security</h4>
+                <p>We ensure patient privacy and data protection with modern standards.</p>
+            </div>
+        </div>
+    </div>
+</div> {% endcomment %}
+
+{% endblock %}

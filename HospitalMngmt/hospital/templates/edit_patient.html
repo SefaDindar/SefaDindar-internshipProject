@@ -1,0 +1,47 @@
+{% extends "navigationbar.html" %}
+{%load static%}
+{% block body %}
+<div class="container" style="margin-top: 50px;">
+    <h2 class="text-center">Edit Patient Information</h2>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <label for="tc">TC Kimlik No</label>
+        <input type="text" name="tc" class="form-control" value="{{ form.instance.tc }}" maxlength="11" required>
+        <br>
+
+        <label>Hasta Adı</label>
+        <input type="text" name="firstName" class="form-control" value="{{ form.instance.firstName }}" required>
+        <br>
+
+        <label>Hasta Soyadı</label>
+        <input type="text" name="lastName" class="form-control" value="{{ form.instance.lastName }}" required>
+        <br>
+
+        <label>Doğum Tarihi</label>
+        <input type="date" name="birthDate" class="form-control" value="{{ form.instance.birthDate|date:'Y-m-d' }}" required>
+        <br>
+
+        <label>Cinsiyet</label><br>
+        <input type="radio" name="gender" value="male" {% if form.instance.gender == "male" %}checked{% endif %}> Erkek
+        <input type="radio" name="gender" value="female" {% if form.instance.gender == "female" %}checked{% endif %}> Kadın
+        <br><br>
+
+        <label>Telefon</label>
+        <input type="text" name="phone" class="form-control" value="{{ form.instance.phone }}" maxlength="11" required>
+        <br>
+
+        <label>Email</label>
+        <input type="email" name="email" class="form-control" value="{{ form.instance.email }}" required>
+        <br>
+
+        <label>Adres</label>
+        <textarea name="address" class="form-control" required>{{ form.instance.address }}</textarea>
+        <br>
+
+        <button type="submit" class="btn btn-primary">Kaydet</button>
+        <a href="{% url 'view_patient' %}" class="btn btn-secondary">İptal</a>
+    </form>
+</div>
+{% endblock %}

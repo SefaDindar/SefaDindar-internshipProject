@@ -1,0 +1,21 @@
+{% extends "navigationbar.html" %}
+{% load static %}
+{% block body %}
+<div class="container mt-5">
+    <h3 class="text-center">{{ specialty }} Doktorları</h3>
+    <div class="row mt-4">
+        {% for d in doctors %}
+        <div class="col-md-4">
+            <div class="card shadow-sm mb-3">
+                <div class="card-body text-center">
+                    <h5 class="card-title">{{ d.firstName }} {{ d.lastName }}</h5>
+                    <p class="card-text">{{ d.specialty }}</p>
+                    <a href="{% url 'select_date' d.id %}" class="btn btn-primary">Tarih Seç</a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+{% endblock %}

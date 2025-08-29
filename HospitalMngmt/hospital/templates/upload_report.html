@@ -1,0 +1,43 @@
+{% extends "navigationbar.html" %}
+{%load static%}
+{% block body %}
+
+<div class="container mt-5">
+    <div class= "card shadow-lg p-4 upload-card">
+        <h2 class="text-center mb-4 upload-title">Tıbbi Raporu Yükle</h2>
+        
+        <form method="post" enctype="multipart/form-data" class="upload-form">
+            {% csrf_token %}
+
+
+            <div class= "mb-3">
+                <label for="patient" class="form-label">Hasta:</label>
+                <select id="patient" name="patient" class="form-select" required>
+                    {% for p in patients %}
+                    <option value="{{ p.id }}">{{ p.firstName }} {{ p.lastName }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="mb-3">
+                <label for="file" class="form-label">Dosya:</label>
+                <input type="file" id="file" name="file" class="form-control" required>
+            </div>
+            <div class="mb-3">
+                <label for="description" class="form-label">Açıklama:</label>
+                <input type="text" id="description" name="description" class="form-control" placeholder="Açıklama girin">
+            </div>
+            <div class="mb-3">
+            <button type="submit" class="btn btn-primary">Yükle</button>
+            </div>
+            
+        </form>
+    </div>
+</div>
+
+
+
+
+
+
+
+{%endblock%}

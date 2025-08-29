@@ -1,0 +1,49 @@
+{% extends "navigationbar.html" %}
+{%load static%}
+{% block body %}
+<div class="container" style="margin-top: 50px;">
+    <h2 class="text-center">Doktor Bilgilerini Düzenle</h2>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <label for="tc">TC Kimlik No</label>
+        <input type="text" name="tc" class="form-control" value="{{ form.instance.tc }}" maxlength="11" required>
+        <br>
+
+        <label>Doktor Adı</label>
+        <input type="text" name="firstName" class="form-control" value="{{ form.instance.firstName }}" required>
+        <br>
+
+        <label>Doktor Soyadı</label>
+        <input type="text" name="lastName" class="form-control" value="{{ form.instance.lastName }}" required>
+        <br>
+
+        <label>Uzmanlık Alanı</label>
+        <input type="text" name="specialty" class="form-control" value="{{ form.instance.specialty }}" required>
+        <br>
+
+        <label for="rank">Unvan</label>
+        <select name="rank" class="form-control" required>
+            <option value="md" {% if form.instance.rank == "md" %}selected{% endif %}>Tıp Doktoru (MD)</option>
+            <option value="spec" {% if form.instance.rank == "spec" %}selected{% endif %}>Uzman (Spec.)</option>
+            <option value="asst_prof" {% if form.instance.rank == "asst_prof" %}selected{% endif %}>Yardımcı Doçent (Asst. Prof.)</option>
+            <option value="assoc_prof" {% if form.instance.rank == "assoc_prof" %}selected{% endif %}>Doçent (Doç.)</option>
+            <option value="prof" {% if form.instance.rank == "prof" %}selected{% endif %}>Profesör (Prof.)</option>
+        </select>
+        <br>
+
+        <label>Telefon</label>
+        <input type="text" name="phone" class="form-control" value="{{ form.instance.phone }}" maxlength="11" required>
+        <br>
+
+        <label>Email</label>
+        <input type="email" name="email" class="form-control" value="{{ form.instance.email }}" required>
+        <br>
+
+        <button type="submit" class="btn btn-primary">Kaydet</button>
+        <a href="{% url 'view_doctor' %}" class="btn btn-secondary">İptal</a>
+    </form>
+</div>
+
+{% endblock %}

@@ -1,0 +1,124 @@
+
+<html>
+<head>
+    {%load static%}
+    <title>Hastane Yönetim Sistemi</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.16.0/umd/popper.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js"></script>
+
+    <link rel="stylesheet" type="text/css" href="{% static 'css/mystyle.css' %}">
+    <!--datatable cdn start-->
+    <script src="https://code.jquery.com/jquery-3.7.1.js"></script>
+    <script src="https://cdn.datatables.net/2.3.3/js/dataTables.js"></script>
+    <script src="https://cdn.datatables.net/buttons/3.2.4/js/dataTables.buttons.js"></script>
+    <script src="https://cdn.datatables.net/buttons/3.2.4/js/buttons.dataTables.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.7/pdfmake.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.7/vfs_fonts.js"></script>
+    <script src="https://cdn.datatables.net/buttons/3.2.4/js/buttons.html5.min.js"></script>
+    
+    
+    <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/2.3.3/css/dataTables.dataTables.css">
+    <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/buttons/3.2.4/css/buttons.dataTables.css">
+
+    <!-- datatable cdn end-->
+     {% comment %} <script> 
+    document.addEventListener("DOMContentLoaded", function() {
+        new DataTable('#example', {
+            layout: {
+                topStart: {
+                    buttons: ['copyHtml5', 'excelHtml5', 'csvHtml5', 'pdfHtml5']
+                }
+            }
+        });
+    });
+    !! çözüm bu şekildede olabilir DOMContentLoaded ile sarmalama. Sayfa tamamen yüklendikten 
+    DataTAble uyglanır.
+    {% endcomment %}
+</script>
+
+
+
+
+</head>
+<body>
+<nav class="navbar navbar-expand-sm bg-dark navbar-dark">
+    <div class="container">
+        <a class="navbar-brand" href="{% url 'home' %}">Hastane Yönetim Sistemi</a>
+        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#myMenu">
+        <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="myMenu">
+            <ul class="navbar-nav text-center ml-auto">
+                {% if not request.user.is_staff %}
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'login' %}"><i class="fas fa-home"></i> Anasayfa</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'about' %}"><i class="fa-solid fa-comment"></i> Hakkında</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'services' %}"><i class="fa-solid fa-concierge-bell"></i> Hizmetler</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'contact' %}"><i class="fa-solid fa-envelope"></i> İletişim</a>
+                </li>
+                {% endif %}
+                {% if request.user.is_staff %}
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'home' %}"><i class="fas fa-home"></i> Anasayfa</a>
+                </li>
+                 <li class="nav-item dropdown">
+                    <a class="nav-link" href="#" data-toggle="dropdown"><i class="fa-solid fa-user-doctor"></i> Doktor</a>
+                    <div class="dropdown-menu">
+                        <a class="dropdown-item" href="{% url 'add_doctor' %}">Doktor Ekle</a>
+                        <a class="dropdown-item" href="{% url 'view_doctor' %}">Doktorları Görüntüle</a>
+                    </div>
+                </li>
+
+                 <li class="nav-item dropdown">
+                    <a class="nav-link" href="#" data-toggle="dropdown"><i class="fa-solid fa-bed"></i> Hasta</a>
+                    <div class="dropdown-menu">
+                        <a class="dropdown-item" href="{% url 'add_patient' %}">Hasta Ekle</a>
+                        <a class="dropdown-item" href="{% url 'view_patient' %}">Hasta Görüntüle</a>
+                    </div>
+                </li>
+
+                 <li class="nav-item dropdown">
+                    <a class="nav-link" href="#" data-toggle="dropdown"><i class="fa-solid fa-calendar-check"></i> Randevu</a>
+                    <div class="dropdown-menu">
+                        <a class="dropdown-item" href="{% url 'add_appointment' %}">Randevu Ekle</a>
+                        <a class="dropdown-item" href="{% url 'view_appointment' %}">Randevuları Görüntüle</a>
+                    </div>
+                </li>
+               
+                <li class="nav-item dropdown">
+                    <a class="nav-link" href="#" data-toggle="dropdown"><i class="fa-solid fa-upload"></i> Raporlar</a>
+                    <div class="dropdown-menu">
+                        <a class="dropdown-item" href="{% url 'upload_report' %}">Rapor Yükle</a>
+                        <a class="dropdown-item" href="{% url 'view_reports' %}">Raporları Görüntüle</a>
+                    </div>
+                </li>
+
+
+
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'logout' %}"><i class="fa-solid fa-right-from-bracket"></i> Çıkış Yap</a>
+                </li>
+                {% endif %}
+            </ul>
+        </div>
+    </div>
+
+
+</nav>
+{% block body %}
+
+{% endblock body %}
+</html>

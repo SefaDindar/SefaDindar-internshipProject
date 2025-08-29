@@ -1,0 +1,74 @@
+
+{% extends "navigationbar.html" %}
+{%load static%}
+{% block body %}
+
+<div class="container mt-5">
+    <h2 class="text-center mb-4">Hakkında</h2>
+
+    <div class="row mb-4">
+        <div class="col-md-6">
+            <img src="{% static 'images/hospital.jpg' %}" alt="Hospital" class="img-fluid rounded shadow"  style="width: 100%; max-width:500px; height:auto; display:block; margin:auto;">
+        </div>
+        <div class="col-md-6 d-flex flex-column justify-content-center">
+            <h4>🏥 Biz Kimiz</h4>
+            <p>Hastane yönetim sistemimiz, sağlık hizmetlerini daha verimli ve erişilebilir hale getirmek için tasarlanmıştır.
+            Randevular, tıbbi kayıtlar ve hasta yönetimi için modern bir dijital çözüm sunuyoruz.</p>
+
+            <h4>🎯 Misyonumuz</h4>
+            <p>Şefkat ve teknoloji ile en iyi sağlık hizmetlerini sunmak.</p>
+
+            <h4>🌍 Vizyonumuz</h4>
+            <p>Sağlıkta yenilikte lider olmak, kalite ve güven ile tanınmak.</p>
+        </div>
+    </div>
+    
+    <div class="row text-center mt-5">
+        <div class="col-md-4">
+            <div class="card shadow p-4">
+                <i class="fas fa-user-md fa-3x text-primary mb-3"></i>
+                <h4>{{ doctors_count }}+</h4>
+                <p>Uzman Doktorlar</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card shadow p-4">
+                <i class="fas fa-users fa-3x text-success mb-3"></i>
+                <h4>{{ patients_count }}+</h4>
+                <p>Kaydedilen Hastalar</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card shadow p-4">
+                <i class="fas fa-calendar-check fa-3x text-danger mb-3"></i>
+                <h4>{{ appointments_count }}+</h4>
+                <p>Randevular</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% comment %} <div class="container" style="margin-top: 50px;">
+    <h2 class="text-center">About Us</h2>
+    <br><br><br><br>
+    <div class= "row">
+        <div class= "col-sm-4 text-center">
+            <img src="{% static 'images/aboutus.webp' %}" width="300" height="200" class="img-responsive">
+        </div>
+        <div class= "col-sm-8 font-weight-bold mt-5">
+            <h3>Our Mission</h3>
+            <p>To provide the best healthcare services to our patients.</p>
+            <h3>Our Vision</h3>
+            <p>To be a leader in healthcare, recognized for our quality and compassion.</p>
+            <p>HTML,CSS,JAVASCRİPT,BOOTSTRAP, PYTHON DJANGO and SQLİTE</p>
+
+        </div>
+    </div>
+
+
+
+</div> {% endcomment %}
+
+
+
+{% endblock body %}

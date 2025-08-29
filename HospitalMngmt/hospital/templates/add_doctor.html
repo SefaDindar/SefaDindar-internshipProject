@@ -1,0 +1,59 @@
+{% extends "navigationbar.html" %}
+{%load static%}
+{% block body %}
+
+<div class="container" style="margin-top: 50px;">
+    <h2 class="text-center"> Yeni Doktor Ekle </h2>
+    <br><br>
+    <form method="post" action="">
+        {% csrf_token %}
+        <label for="tc">TC Kimlik No</label>
+        <br>
+        <input type="text" class="form-control" name="tc" maxlength="11" required>
+        <br>
+        <label>Doktor Adı</label>
+        <input type="text" class="form-control" name="firstName" required>
+        <label>Doktor Soyad</label>
+        <input type="text" class="form-control" name="lastName" required>
+        <label>Uzmanlık Alanı</label>
+        <input type="text" class="form-control" name="specialty" required>
+        <label for="rank">Unvan</label>
+        <select name="rank" class="form-control" required>
+            <option value="md">Tıp Doktoru (MD)</option>
+            <option value="spec">Uzman (Spec.)</option>
+            <option value="asst_prof">Yardımcı Doçent (Asst. Prof.)</option>
+            <option value="assoc_prof">Doçent (Assoc. Prof.)</option>
+            <option value="prof">Profesör (Prof.)</option>
+        </select>
+        <br>
+        <label>Telefon No</label>
+        <input type="text" class="form-control" name="phone" maxlength="11">
+        <label>Email</label>
+        <input type="email" class="form-control" name="email">
+        <br>
+        <input type="submit" value="Kaydet" class="form-control btn btn-primary">
+    </form>
+</div>
+
+{% if error == 'no' %}
+
+<script>
+    alert("Kayıt başarıyla kaydedildi!");
+    window.location= "{% url 'view_doctor' %}"; 
+</script>
+{% endif %}
+
+{% if error == 'yes' %}
+
+<script>
+    alert("Geçersiz Giriş Bilgileri, Lütfen Tekrar Deneyin.");
+</script>
+{% endif %}
+
+
+
+
+ 
+
+
+{%endblock%}
